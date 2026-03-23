@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nani's Kulfi</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;scroll-behavior:smooth;}
+body{background:#fffaf5;color:#333;}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 50px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:1000;}
+.logo{font-size:24px;font-weight:600;color:#e67e22;}
+nav a{margin:0 15px;text-decoration:none;color:#333;font-weight:500;position:relative;}
+nav a::after{content:"";position:absolute;width:0;height:2px;background:#e67e22;left:0;bottom:-5px;transition:0.3s;}
+nav a:hover::after{width:100%;}
+.hero{height:90vh;display:flex;justify-content:center;align-items:center;flex-direction:column;text-align:center;background:linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),url('hero.jpeg') center/cover;color:#fff;animation:fadeIn 1.5s ease;}
+.hero h1{font-size:50px;animation:slideDown 1s ease;}
+.hero p{margin:20px 0;font-size:18px;animation:fadeIn 2s ease;}
+.btn{padding:12px 30px;background:#e67e22;color:#fff;border:none;border-radius:25px;cursor:pointer;transition:0.3s;font-weight:500;}
+.btn:hover{background:#cf711f;transform:scale(1.05);}
+.section{padding:60px 50px;text-align:center;}
+.section h2{margin-bottom:40px;font-size:32px;}
+.cards{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;}
+.card{background:#fff;padding:20px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);width:250px;transition:0.4s;opacity:0;transform:translateY(40px);}
+.card.show{opacity:1;transform:translateY(0);}
+.card:hover{transform:translateY(-10px) scale(1.03);}
+.card img{width:100%;border-radius:10px;}
+.card h3{margin:15px 0 10px;}
+.order-btn{margin-top:10px;background:#27ae60;}
+.order-btn:hover{background:#1e874b;}
+.about{background:#fff;}
+.footer{background:#333;color:#fff;text-align:center;padding:20px;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideDown{from{transform:translateY(-50px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+@media(max-width:768px){.hero h1{font-size:32px;}header{flex-direction:column;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Nani's Kulfi</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#flavours">Flavours</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Authentic Matka Kulfi</h1>
+  <p>Experience the taste of tradition with every bite</p>
+  <button class="btn" onclick="scrollToFlavours()">Order Now</button>
+</section>
+
+<section class="section" id="flavours">
+  <h2>Our Popular Flavours</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="kulfi1.jpeg" alt="">
+      <h3>Classic Malai</h3>
+      <p>Rich and creamy traditional kulfi</p>
+      <button class="btn order-btn" onclick="order('Classic Malai')">Order Now</button>
+    </div>
+    <div class="card">
+      <img src="kulfi2.jpeg"  alt="">
+      <h3>Kesar Pista</h3>
+      <p>Infused with saffron and pistachios</p>
+      <button class="btn order-btn" onclick="order('Kesar Pista')">Order Now</button>
+    </div>
+    <div class="card">
+      <img src="kulfi3.jpeg" alt="">
+      <h3>Mango Delight</h3>
+      <p>Sweet and refreshing mango flavour</p>
+      <button class="btn order-btn" onclick="order('Mango Delight')">Order Now</button>
+    </div>
+    <div class="card">
+      <img src="kulfi4.jpeg" alt="">
+      <h3>Chocolate Fusion</h3>
+      <p>A modern twist with rich chocolate</p>
+      <button class="btn order-btn" onclick="order('Chocolate Fusion')">Order Now</button>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <h2>About Nani's Kulfi</h2>
+  <p>At Nani’s Kulfi, we bring the timeless taste of tradition to the modern world. Inspired by the love, warmth, and authenticity of homemade desserts, our kulfi is crafted using recipes passed down through generations — just like how Nani used to make it.</p>
+
+   <p>We believe true indulgence comes from simplicity and purity. That’s why every matka kulfi is prepared using slow-cooked milk, premium nuts, natural ingredients, and no artificial preservatives. The result is a rich, creamy texture and unforgettable flavour that captures the essence of authentic Indian dessert culture.</p>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: naniskulfi@gmail.com</p>
+  <p>Phone: +91 9876543210</p>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Nani's Kulfi | All Rights Reserved</p>
+</footer>
+
+<script>
+function scrollToFlavours(){
+  document.getElementById('flavours').scrollIntoView({behavior:'smooth'});
+}
+
+function order(flavour){
+  alert('You selected ' + flavour + ' kulfi! 🍨 Order feature coming soon.');
+}
+
+// Scroll animation
+const cards = document.querySelectorAll('.card');
+window.addEventListener('scroll', () => {
+  cards.forEach(card => {
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      card.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
